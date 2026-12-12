@@ -1,0 +1,13 @@
+{
+  "nota": "Respaldo de precios y catálogo de AURENA Minimarket. Soporta rutas con .jfif, .webp, .jpg, .jpeg, .png, .avif o .gif.",
+  "productos": [
+    { "id": 1, "nombre": "Manzanas Rojas Frescas", "precio": 1890, "imagen": "imagenes/manzanas.jfif" },
+    { "id": 2, "nombre": "Plátanos Cavendish Seleccionados", "precio": 1490, "imagen": "imagenes/platanos.jfif" },
+    { "id": 3, "nombre": "Pan Marraqueta Crujiente", "precio": 2100, "imagen": "imagenes/pan.jfif" },
+    { "id": 4, "nombre": "Leche Entera Natural", "precio": 1150, "imagen": "imagenes/leche.webp" },
+    { "id": 5, "nombre": "Huevos de Campo Frescos", "precio": 3490, "imagen": "imagenes/huevos.jfif" },
+    { "id": 6, "nombre": "Arroz Grado 1 Grano Largo", "precio": 1390, "imagen": "imagenes/arroz.jfif" },
+    { "id": 7, "nombre": "Aceite Vegetal Maravilla", "precio": 2490, "imagen": "imagenes/aceite.webp" },
+    { "id": 8, "nombre": "Jugo Natural de Naranja", "precio": 1990, "imagen": "imagenes/jugo.webp" }
+  ]
+}

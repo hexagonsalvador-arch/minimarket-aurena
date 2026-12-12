@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURENA | Minimarket &amp; Despacho</title>
+  <link id="site-favicon" rel="icon" href="imagenes/logo.jfif" />
+  <link rel="shortcut icon" href="imagenes/logo.jfif" />
+  <link rel="apple-touch-icon" href="imagenes/logo.jfif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra superior de servicio -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="status-badge" id="store-status">
+          <span class="status-dot"></span>
+          <span id="status-text">Verificando horario...</span>
+        </span>
+        <span class="topbar-sep">•</span>
+        <span id="topbar-address">Jr. Venezuela 220, Cajamarca, Perú</span>
+      </div>
+      <div class="topbar-right">
+        <span id="free-shipping-banner">Despacho gratis sobre $25.000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header principal estilo retail / minimarket -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="Inicio AURENA">
+        <span class="brand-mark" id="brand-mark">
+          <img id="brand-logo-img" class="brand-logo-img hidden" alt="Logo AURENA" />
+          <span id="brand-mark-fallback">A</span>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-name">AURENA</span>
+          <span class="brand-tagline">MINIMARKET</span>
+        </div>
+      </a>
+
+      <form class="header-search" id="search-form" role="search">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="¿Qué buscas hoy? Ej: manzanas, pan, leche, aceite..."
+          aria-label="Buscar productos"
+        />
+        <button type="button" class="clear-search-btn hidden" id="clear-search-btn" aria-label="Limpiar búsqueda">
+          ✕
+        </button>
+        <button type="submit" class="search-submit-btn" aria-label="Buscar">
+          Buscar
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a href="#ubicacion-mapa" class="header-link">📍 Tienda y Mapa</a>
+        <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Abrir carrito de compras">
+          <span class="cart-btn-icon">🛒</span>
+          <div class="cart-btn-meta">
+            <small>Mi Carrito</small>
+            <strong id="header-cart-total">$0</strong>
+          </div>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="category-nav" aria-label="Categorías de productos">
+      <div class="container category-list" id="category-tabs"></div>
+    </nav>
+  </header>
+
+  <!-- Hero banner promocional estilo minimarket -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-card-main">
+        <span class="hero-tag">OFERTAS DEL DÍA · CALIDAD GARANTIZADA</span>
+        <h1>Tu compra diaria completa, fresca y sin filas.</h1>
+        <p id="hero-slogan">Frescura diaria, pasillos ordenados y despacho rápido a tu puerta o retiro en tienda.</p>
+        <div class="hero-cta-group">
+          <a href="#catalogo" class="btn btn-primary">Ver Ofertas y Catálogo</a>
+          <button type="button" class="btn btn-outline-light" id="filter-offers-btn">Solo Ofertas 🔥</button>
+        </div>
+      </div>
+
+      <div class="hero-side-stack">
+        <div class="hero-side-card" title="Clic para ampliar imagen">
+          <img
+            src="imagenes/hero-tienda.jpeg"
+            data-smart-src="imagenes/hero-tienda.jpeg"
+            alt="Pasillos y frescura en AURENA"
+            class="hero-side-img zoomable-img"
+          />
+          <div class="hero-side-caption">
+            <span>Frescura todos los días · Clic para ampliar</span>
+            <strong>Retiro en tienda o despacho a domicilio</strong>
+          </div>
+        </div>
+        <div class="service-strip">
+          <div class="service-item">
+            <strong>⚡ Pedido ágil</strong>
+            <span>Arma tu carrito y envíalo por WhatsApp</span>
+          </div>
+          <div class="service-item">
+            <strong>🧹 Control total</strong>
+            <span>Edita, quita o limpia tu carrito al instante</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo principal de productos -->
+  <main id="catalogo" class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div>
+          <span class="section-kicker">CATÁLOGO AURENA</span>
+          <h2 id="catalog-heading">Todos los productos</h2>
+        </div>
+        <div class="catalog-controls">
+          <span class="results-count" id="results-count">Mostrando 0 productos</span>
+          <select id="sort-select" class="sort-select" aria-label="Ordenar productos">
+            <option value="destacados">Ordenar: Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre-asc">Nombre: A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+
+      <div class="empty-catalog hidden" id="empty-state">
+        <div class="empty-icon">🛍️</div>
+        <h3>No encontramos productos con ese filtro</h3>
+        <p>Prueba con otra palabra clave o vuelve a ver todo el catálogo.</p>
+        <button type="button" class="btn btn-primary" id="reset-filters-btn">Restablecer filtros</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sección de Ubicación con Mapa Embebido con Calles -->
+  <section id="ubicacion-mapa" class="location-section">
+    <div class="container">
+      <div class="section-header-block">
+        <span class="section-kicker">UBICACIÓN Y HORARIOS</span>
+        <h2>Visítanos o pide con despacho en tu zona</h2>
+      </div>
+
+      <div class="location-layout">
+        <div class="map-card">
+          <div class="maps-generator-widget" style="width:100%;">
+            <div
+              class="maps-generator-widget-title"
+              id="map-widget-title"
+              style="font:600 16px/1.35 Arial,sans-serif;margin:0 0 8px;color:#222;overflow-wrap:anywhere;"
+            >
+              MINIMARKET AURENA
+            </div>
+            <iframe
+              width="520"
+              height="400"
+              frameborder="0"
+              scrolling="no"
+              marginheight="0"
+              marginwidth="0"
+              id="gmap_canvas"
+              title="MINIMARKET AURENA"
+              style="width:100%;height:340px;border:0;display:block;"
+              src="https://maps.google.com/maps?hl=es&amp;q=-7.149145%2C-78.525138&amp;t=m&amp;z=16&amp;output=embed"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="location-details-card">
+          <div class="detail-row">
+            <span class="detail-icon">📍</span>
+            <div>
+              <h3>Dirección del Local</h3>
+              <p id="store-address">Jr. Venezuela 220, Cajamarca, Perú</p>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon">🕒</span>
+            <div>
+              <h3>Horario de Atención</h3>
+              <p id="store-hours">Lunes a Domingo: 08:00 a 22:00 hrs</p>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon">🛵</span>
+            <div>
+              <h3>Retiro y Despacho</h3>
+              <p id="delivery-info">Retiro sin costo en tienda o despacho a domicilio.</p>
+            </div>
+          </div>
+
+          <div class="location-actions">
+            <a
+              id="gmaps-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=-7.149145%2C-78.525138"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              Abrir en Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-brand">AURENA Minimarket</strong>
+        <p>Calidad, variedad y cercanía todos los días.</p>
+      </div>
+      <p class="footer-copy">© 2026 AURENA. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Visor / Zoom de imagen al pasar el cursor y al hacer clic -->
+  <div class="lightbox-modal hidden" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-toolbar">
+        <span class="lightbox-caption" id="lightbox-caption">Vista ampliada</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="zoom-out-btn" title="Alejar">−</button>
+          <span class="zoom-level-label" id="zoom-level-label">100%</span>
+          <button type="button" class="lightbox-btn" id="zoom-in-btn" title="Acercar">+</button>
+          <button type="button" class="lightbox-btn" id="zoom-reset-btn" title="Restablecer zoom">1x</button>
+          <button type="button" class="lightbox-btn lightbox-close" id="close-lightbox-btn" aria-label="Cerrar visor">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer / Carrito lateral -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <div>
+        <h3>🛒 Tu Carrito</h3>
+        <small id="cart-subtitle">0 productos seleccionados</small>
+      </div>
+      <div class="cart-header-actions">
+        <button type="button" class="clear-cart-btn" id="clear-cart-btn" title="Vaciar todo el carrito">
+          🧹 Limpiar todo
+        </button>
+        <button type="button" class="close-cart-btn" id="close-cart-btn" aria-label="Cerrar carrito">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer" id="cart-footer">
+      <div class="delivery-options">
+        <label class="delivery-option">
+          <input type="radio" name="delivery-type" value="retiro" checked />
+          <span>🏪 Retiro en tienda</span>
+        </label>
+        <label class="delivery-option">
+          <input type="radio" name="delivery-type" value="delivery" />
+          <span>🛵 Despacho a domicilio</span>
+        </label>
+      </div>
+
+      <div class="address-box hidden" id="address-field">
+        <label for="customer-address" class="sr-only-label">Dirección de despacho</label>
+        <input
+          type="text"
+          id="customer-address"
+          placeholder="Ingresa calle, número, depto o referencia..."
+        />
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">$0</strong>
+        </div>
+        <div class="summary-line">
+          <span>Despacho</span>
+          <strong id="cart-shipping">$0</strong>
+        </div>
+        <div class="summary-line total">
+          <span>Total a pagar</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-whatsapp" id="send-whatsapp-btn">
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="datos/productos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
